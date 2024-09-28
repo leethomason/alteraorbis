@@ -205,36 +205,15 @@ template <class T> inline T BilinearInterpolate( const T* q, T x, T y, const T* 
 /// fast double to long conversion, with rounding.
 inline long LRint( double val)
 {
-	#if defined (__GNUC__)
-		return lrint( val );
-	#elif defined (_MSC_VER)
-		long retval;
-		__asm fld val
-		__asm fistp retval
-		return retval;
-	#else
-		// This could be better. 
-		return (long)( val + 0.5 );
-	#endif
+	return (long)( val + 0.5 );
 }
 
 
 /// fast float to long conversion, with rounding.
 inline long LRint( float val)
 {
-	#if defined (__GNUC__)
-		return lrintf( val );
-	#elif defined (_MSC_VER)
-		long retval;
-		__asm fld val
-		__asm fistp retval
-		return retval;
-	#else
-		// This could be better. 
-		return (long)( val + 0.5f );
-	#endif
+	return (long)( val + 0.5f );
 }
-
 
 inline long LRintf(float val) { return LRint(val); }
 

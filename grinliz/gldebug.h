@@ -35,6 +35,7 @@ distribution.
 #include <stdlib.h>
 #include <stdio.h>
 
+
 extern bool gDebugging;	// global debugging flag
 
 void SetReleaseLog(FILE* fp);
@@ -42,26 +43,29 @@ void SetCheckGLError(bool error);
 
 void relprintf( const char* format, ... );
 #if defined(DEBUG)
-	#if defined(_MSC_VER)
+#	if defined(_MSC_VER)
+#		include <assert.h>
+#		include <stdio.h>
+
 		void dprintf( const char* format, ... );
 		void logprintf( const char* format, ... );
 		void WinDebugBreak();
 		
-		#define GLASSERT( x )		if ( !(x)) { _asm { int 3 } }
-		#define GLOUTPUT( x )		dprintf x
-		#define GLOUTPUT_REL( x )	relprintf x
-	#elif defined (ANDROID_NDK)
+#		define GLASSERT				assert
+#		define GLOUTPUT( x )		printf x
+#		define GLOUTPUT_REL( x )	printf x
+#	elif defined (ANDROID_NDK)
 		#include <android/log.h>
 		void dprintf( const char* format, ... );
 		#define GLASSERT( x )		if ( !(x)) { __android_log_assert( "assert", "grinliz", "ASSERT in '%s' at %d.", __FILE__, __LINE__ ); }
 		#define	GLOUTPUT( x )		dprintf x
-	#else
+#	else
 		#include <assert.h>
         #include <stdio.h>
 		#define GLASSERT			assert
 		#define GLOUTPUT( x )		printf x
 		#define GLOUTPUT_REL( x )	relprintf x
-	#endif
+#	endif
 #else
 	#define GLOUTPUT( x )
 	#define GLOUTPUT_REL( x )		relprintf x
